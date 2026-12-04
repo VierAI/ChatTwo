@@ -33,6 +33,10 @@ namespace ChatTwo.Ui.ChatLog;
 // drawn twice; only the outer edges of a run get the soft edge (three wider layers whose opacity builds up
 // from the outside in). That keeps the background even when the window background is below 100%. Its peak
 // opacity is scaled by the "Bright line background max opacity" setting.
+//
+// Friends (1.41.2.11): with "Keep friends' messages visible" on, a line whose sender is on the friend list
+// (content ID, else name and home world; see VierAIfied.FriendFade) is always drawn at full opacity, like a
+// fresh line, so it also keeps the bright line background. The window itself still fades around it.
 public partial class ChatLog
 {
     private float FadeCurrent = 1f; // window (background, buttons, input)
@@ -67,6 +71,8 @@ public partial class ChatLog
         }
 
         Plugin.Config.SanitizeFade();
+        if (Plugin.Config.VierAIFadeKeepFriends)
+            VierAIfied.FriendFade.Refresh(); // at most every few seconds
 
         var engaged = FadeEngaged || InputHandler.Activate || InputHandler.InputFocused;
         var target = engaged ? 1f : Math.Clamp(Plugin.Config.VierAIFadeUnfocusedOpacity, 0f, 100f) / 100f;
@@ -407,7 +413,9 @@ public partial class ChatLog
 
         var alpha = rest;
         var delay = Plugin.Config.VierAIFadeNewLineSeconds;
-        if (delay > 0f)
+        if (Plugin.Config.VierAIFadeKeepFriends && VierAIfied.FriendFade.IsFriend(message))
+            alpha = 1f; // 1.41.2.11: friends' lines stay at full opacity (and keep the bright line background)
+        else if (delay > 0f)
         {
             var age = (DateTimeOffset.UtcNow - message.Date).TotalSeconds;
             if (age < delay)

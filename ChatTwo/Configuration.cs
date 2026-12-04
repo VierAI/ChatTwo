@@ -100,6 +100,7 @@ public class Configuration : IPluginConfiguration
     public float VierAIFadeLineUnfocusedOpacity = -1f; // VierAIfied 1.41.2.10: message line opacity while not in use, % (below 0 = not set yet: copies the window value)
     public float VierAIFadeStep = 2f; // VierAIfied: opacity change per frame while fading, in %
     public float VierAIFadeLineBgMax = 60f; // VierAIfied 1.41.2.9: peak opacity of the background behind bright new lines, in % (0 = no background)
+    public bool VierAIFadeKeepFriends = true; // VierAIfied 1.41.2.11: lines from friends stay at full opacity while the window is faded
     public float VierAIFadeNewLineSeconds = 20f; // VierAIfied: total new-line fade time: full opacity for the first half, then a smooth fade over the second half (0 = off)
 
     // VierAIfied: a hand-edited config can hold NaN or Infinity; put those back to the defaults, then clamp.
@@ -222,6 +223,7 @@ public class Configuration : IPluginConfiguration
         VierAIFadeStep = other.VierAIFadeStep; // VierAIfied
         VierAIFadeNewLineSeconds = other.VierAIFadeNewLineSeconds; // VierAIfied
         VierAIFadeLineBgMax = other.VierAIFadeLineBgMax; // VierAIfied
+        VierAIFadeKeepFriends = other.VierAIFadeKeepFriends; // VierAIfied 1.41.2.11
         MaxLinesToRender = other.MaxLinesToRender;
         Use24HourClock = other.Use24HourClock;
         ShowEmotes = other.ShowEmotes;

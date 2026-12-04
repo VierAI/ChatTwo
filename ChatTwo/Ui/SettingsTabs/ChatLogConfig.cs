@@ -73,6 +73,10 @@ public sealed class ChatLogConfig : ISettingsTab
                     SliderFloatVertical("Line opacity (unfocused)", "Opacity of the message lines while the window is not in use. Set it higher than the window opacity to keep the lines more readable while the window itself fades further, or lower to fade the text more. New lines fade down to this level.", ref Mutable.VierAIFadeLineUnfocusedOpacity, 0f, 100f, 30f, "%.0f%%", commit: v => CommitLive(c => c.VierAIFadeLineUnfocusedOpacity = v));
                     ImGui.Spacing();
 
+                    if (ImGuiUtil.OptionCheckbox(ref Mutable.VierAIFadeKeepFriends, "Keep friends' messages visible", "Messages from people on your friend list always stay at full opacity, with the bright line background, instead of fading with the other lines. The window itself still fades. Friends are matched by character, so a friend list the game has not loaded yet counts as empty until it has."))
+                        CommitLive(c => c.VierAIFadeKeepFriends = Mutable.VierAIFadeKeepFriends);
+                    ImGui.Spacing();
+
                     SliderFloatVertical("Fade speed per frame", "How much the opacity changes on each frame while the whole window fades in or out (new lines use the new message fade time instead). The rate is per frame, so it fades faster at higher frame rates: at 2%, going from 100% to 30% takes about 0.6 s at 60 FPS and about 0.25 s at 144 FPS. Lower is smoother and slower.", ref Mutable.VierAIFadeStep, 0.1f, 100f, 2f, "%.1f%% per frame", ImGuiSliderFlags.Logarithmic, v => CommitLive(c => c.VierAIFadeStep = v));
                     ImGui.Spacing();
 
