@@ -50,6 +50,8 @@ tags:
   - Replacement
 changelog: |-
   Changes from Chat 2:
+  VierAI settings tab first (1.41.2.13): the VierAI tab is now the first tab in the settings window and opens by default
+  VierAI settings tab (1.41.2.12): all VierAI settings now live in their own VierAI tab in the settings window
   Friends stay visible (1.41.2.11): with the window fade on, messages from people on your friend list stay at full opacity instead of fading (Keep friends' messages visible, on by default)
   Blended line background and split fade (1.41.2.10): bright line backgrounds no longer overlap and get darker below 100% window opacity, they sit evenly around the letters, and the unfocused opacity is now two settings, one for the window and one for the lines
   Softer line background (1.41.2.9): soft faded edge, a pixel lower for descenders, and a max opacity slider (default 60%)

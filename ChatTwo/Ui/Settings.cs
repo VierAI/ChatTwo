@@ -33,6 +33,7 @@ public sealed class SettingsWindow : Window
 
         Tabs =
         [
+            new VierAIConfig(Plugin, Mutable), // VierAI-fied 1.41.2.13: first tab, selected by default
             new Display(Mutable),
             new ChatLogConfig(Plugin, Mutable),
             new Emote(Plugin, Mutable),

@@ -14,7 +14,7 @@ Files changed relative to upstream commit a63403c (the `upstream-pin` branch); t
 - ChatTwo/MessageManager.cs (changed)
 - ChatTwo/packages.lock.json (changed)
 - ChatTwo/Plugin.cs (changed; 1.40.9.19: the hide-vanilla-chat addon check is cached for 250 ms once all chat addons are hidden, re-checked at once on zone change or login; 1.40.9.20: registers the Ctrl+C key guard, AI generated code)
-- ChatTwo/Ui/SettingsTabs/Display.cs (changed: 1.40.9.17 spam digest options)
+- ChatTwo/Ui/SettingsTabs/Display.cs (changed: 1.40.9.17 spam digest options; 1.41.2.12: drag-select and fold-spam settings moved to the VierAI tab)
 - ChatTwo/Ui/ChatLog/ChatLog.Window.cs (changed; 1.40.9.17: off-screen rows with a known height are replaced by one spacer so long history no longer drops FPS, and runs of system/notice/glamour lines fold into one clickable line, AI generated code; 1.41.2.4: hooks for the window fade; 1.41.2.5: background alpha follows the fade, scroll anchor hooks; 1.41.2.6: scroll anchor applied in finally; 1.41.2.7: passes the table mode to the line fade; 1.41.2.8: the timestamp, fold line and [-] marker report their boxes for the line background; 1.41.2.10: the bright line backgrounds are drawn in one pass behind the log child window)
 - ChatTwo/Ui/ChatLog/ChatLog.Fade.cs (added; 1.41.2.4: optional window fade while not in use, new lines stay bright then fade one at a time, AI generated code; 1.41.2.5: the window background fades too; 1.41.2.6: new lines fade by age, solid for half the fade time then a smoothstep over the other half; 1.41.2.7: bright new lines get their own row background; 1.41.2.8: that background follows the text outline per line; 1.41.2.9: soft feathered edge, a pixel lower, peak opacity setting; 1.41.2.10: all bright line backgrounds of a frame drawn in one pass behind the log so neighbours meet halfway instead of overlapping, centred on the glyph extents, separate window and line unfocused levels; 1.41.2.11: friends' lines stay at full opacity)
 - ChatTwo/Ui/ChatLog/ChatLog.ScrollAnchor.cs (added; 1.41.2.5: a scrolled-up log stays on its lines when old lines are dropped from the top, AI generated code)
@@ -28,7 +28,9 @@ Files changed relative to upstream commit a63403c (the `upstream-pin` branch); t
 - ChatTwo/Ui/Handler/InputHandler.cs (changed)
 - ChatTwo/VierAIfied/AtomicPhrases.cs (added: auto-translate phrases in the input act as one block)
 - ChatTwo/Ui/Handler/SendHandler.cs (changed)
-- ChatTwo/Ui/SettingsTabs/ChatLogConfig.cs (changed; 1.41.2.4: window fade settings under Window opacity; 1.41.2.5: Window opacity and the fade settings are sliders; 1.41.2.6: new message fade time label and help, 20 s default, no clamp while a slider is being edited; 1.41.2.7: window opacity and fade settings apply and save when an edit ends; 1.41.2.9: bright line background max opacity slider; 1.41.2.10: Line opacity (unfocused) slider; 1.41.2.11: Keep friends' messages visible checkbox)
+- ChatTwo/Ui/SettingsTabs/ChatLogConfig.cs (changed; 1.41.2.4: window fade settings under Window opacity; 1.41.2.5: Window opacity and the fade settings are sliders; 1.41.2.6: new message fade time label and help, 20 s default, no clamp while a slider is being edited; 1.41.2.7: window opacity and fade settings apply and save when an edit ends; 1.41.2.9: bright line background max opacity slider; 1.41.2.10: Line opacity (unfocused) slider; 1.41.2.11: Keep friends' messages visible checkbox; 1.41.2.12: VierAI settings moved to the VierAI tab; Window opacity stays here)
+- ChatTwo/Ui/SettingsTabs/VierAIConfig.cs (added; 1.41.2.12: all VierAI settings in one Settings tab named VierAI, AI generated code)
+- ChatTwo/Ui/Settings.cs (changed; 1.41.2.12: registers the VierAI settings tab; 1.41.2.13: that tab is first and opens by default)
 - ChatTwo/Ui/SettingsTabs/Database.cs (changed)
 - ChatTwo/Util/AutoTranslate.cs (changed)
 - ChatTwo/VierAIfied/Dictionaries/ (added: en_US.dic, en_US.aff, en_US-LICENSE.txt, ffxiv-words.txt, THIRD-PARTY-NOTICES.txt)
@@ -48,6 +50,7 @@ Files changed relative to upstream commit a63403c (the `upstream-pin` branch); t
 - ChatTwo/VierAIfied/SpellCheckInput.cs (added; 1.40.9.15: suggestion popup flips above and is clamped to the screen, AI generated code)
 - ChatTwo/VierAIfiedMigration.cs (added)
 - README.md (changed)
+- TODO.md (added)
 
 ## Shared settings files
 
