@@ -206,6 +206,7 @@ public sealed class Plugin : IDalamudPlugin
         SeStringDebugger?.Dispose();
 
         TypingIpc?.Dispose();
+        VierAIfied.QuickSymbolsBridge.Dispose(); // VierAIfied: QuickSymbols
         ExtraChat?.Dispose();
         Ipc?.Dispose();
         MessageManager?.DisposeAsync().AsTask().Wait();

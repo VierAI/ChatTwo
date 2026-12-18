@@ -89,11 +89,13 @@ public class InputHandler
         if (isCommand && Plugin.ExtraChat.ChannelCommandColours.TryGetValue(ChatInput.Split(' ')[0], out var ecColour))
             inputColour = ecColour;
 
+        var qsWidth = VierAIfied.QuickSymbolsButton.ReserveWidth(Plugin); // VierAIfied 1.41.2.15: Quick Symbols button
         var push = inputColour != null;
         using (ImRaii.PushColor(ImGuiCol.Text, push ? ColourUtil.RgbaToAbgr(inputColour!.Value) : 0, push))
         {
             var isChatEnabled = activeTab is { InputDisabled: false };
             if (Spell.TakeReplacement(ref ChatInput, out var spellCursor)) { Activate = true; ActivatePos = spellCursor; } // VierAIfied
+            VierAIfied.QuickSymbolsBridge.BeforeInput(this, isChatEnabled, activeTab); // VierAIfied: QuickSymbols
             if (isChatEnabled && (Activate || FocusedPreview))
             {
                 FocusedPreview = false;
@@ -109,10 +111,11 @@ public class InputHandler
                 Editor.Wrap = Plugin.Config.VierAIInputWrap;
                 Editor.Drafts = VierAIfied.InputEditor.Drafts;
                 Editor.DraftKey = InputHandlerId;
-                Editor.Draw("##chat2-input", ref ChatInput, inputWidth, InputFlags, Callback, 500, isChatEnabled ? "" : Language.ChatLog_DisabledInput);
+                Editor.Draw("##chat2-input", ref ChatInput, qsWidth > 0f ? MathF.Max(1f, inputWidth - qsWidth) : inputWidth, InputFlags, Callback, 500, isChatEnabled ? "" : Language.ChatLog_DisabledInput);
             }
             var inputActive = ImGui.IsItemActive();
             InputFocused = isChatEnabled && inputActive;
+            VierAIfied.QuickSymbolsBridge.AfterInput(this, InputFocused, activeTab); // VierAIfied: QuickSymbols
             VierAIfied.InputJumpToLatest.AfterInput(PayloadHandler, isChatEnabled, inputActive); // VierAIfied 1.40.9.25
             Spell.AfterInput(Editor.Wrap ? Editor.DisplayText : ChatInput, Plugin.Config.VierAISpellCheck && isChatEnabled, Editor.Wrap, "##chat2-input", inputActive ? SpellCursorChar() : -1); // VierAIfied
 
@@ -176,6 +179,7 @@ public class InputHandler
 
         }
 
+        VierAIfied.QuickSymbolsButton.Draw(this, activeTab, qsWidth > 0f); // VierAIfied 1.41.2.15: Quick Symbols button
         Spell.DrawPopup(); // VierAIfied
         // VierAIfied 1.40.9.27: Cut/Copy/Paste/Select All, then the upstream "Hide chat"; not when the spelling menu took
         // this right-click.

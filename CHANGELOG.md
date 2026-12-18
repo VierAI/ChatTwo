@@ -4,6 +4,8 @@ Cumulative list of changes from upstream Chat 2. Updated as changes land.
 
 ## Features
 
+- Quick Symbols button (1.41.2.15): a small Quick Symbols button next to the chat input (main window and popped-out tabs) opens the Quick Symbols picker for Chat 2; shown only when Quick Symbols is installed and loaded. Temporary channel / tell reply handling improved (AI generated code)
+- QuickSymbols support (1.41.2.14): the chat input (main window and popped-out tabs) now accepts symbols from QuickSymbols via its IPC, inserting the chosen symbol at the cursor position and returning focus to the input; does nothing when QuickSymbols is not installed (AI generated code)
 - VierAI settings tab first (1.41.2.13): the VierAI tab is now at the top of the settings window and is the one shown when you open settings (AI generated code)
 - VierAI settings tab (1.41.2.12): every VierAI setting (window fade, line background, friends stay visible, spell check, Send Tell opens XIM, message length bar, wrap long messages, drag to select, and fold spam) now lives in its own VierAI tab in the settings window, instead of being mixed into Chat Log and Display. Existing values are unchanged (AI generated code)
 - Friends stay visible (1.41.2.11): with the window fade on, messages from people on your friend list always stay at full opacity, with the bright line background, instead of fading with the other lines; the window itself still fades. Settings > Chat log > Keep friends' messages visible (on by default, saved as soon as you change it). Friends are matched by character (content ID, else name and home world) from the game's friend list, checked every few seconds (AI generated code)

@@ -50,6 +50,8 @@ tags:
   - Replacement
 changelog: |-
   Changes from Chat 2:
+  Quick Symbols button (1.41.2.15): a small Quick Symbols button next to the chat input (main window and popped-out tabs) opens the Quick Symbols picker for Chat 2; shown only when Quick Symbols is installed and loaded. Temporary channel / tell reply handling improved (AI generated code)
+  QuickSymbols support (1.41.2.14): chat input accepts symbols from QuickSymbols via its IPC, inserting them at the cursor and returning focus (AI generated code)
   VierAI settings tab first (1.41.2.13): the VierAI tab is now the first tab in the settings window and opens by default
   VierAI settings tab (1.41.2.12): all VierAI settings now live in their own VierAI tab in the settings window
   Friends stay visible (1.41.2.11): with the window fade on, messages from people on your friend list stay at full opacity instead of fading (Keep friends' messages visible, on by default)

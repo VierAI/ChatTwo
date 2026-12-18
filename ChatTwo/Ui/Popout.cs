@@ -170,6 +170,7 @@ public class Popout : Window, IChatWindow
         Tab.PopOut = false;
         Tab.InputHistory.Clear(); // VierAIfied: per-tab input history ends with the tab
         Tab.InputHistoryIdx = -1;
+        VierAIfied.QuickSymbolsBridge.ClearTarget(InputHandler); // VierAIfied: QuickSymbols
         Plugin.SaveConfig();
     }
 
